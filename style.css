@@ -1,0 +1,116 @@
+/* Importando a fonte Bahnschrift */
+@import url('https://fonts.cdnfonts.com/css/bahnschrift');
+
+/* --- ESTILOS PARA A INTERFACE NA TELA --- */
+body {
+    font-family: 'Segoe UI', 'Roboto', Arial, sans-serif;
+    background-color: #f4f6f9;
+    color: #212529;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+.container {
+    background: #ffffff;
+    padding: 2rem 2.5rem;
+    border-radius: 12px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    max-width: 450px;
+    text-align: center;
+}
+
+h1 { color: #1a237e; margin-top: 0; }
+.form-group { margin-bottom: 1.5rem; text-align: left; }
+.form-group label { display: block; margin-bottom: 0.5rem; font-weight: 600; color: #3949ab; }
+.form-group input { width: 100%; padding: 12px; border: 2px solid #dee2e6; border-radius: 8px; font-size: 1rem; box-sizing: border-box; transition: border-color 0.2s, box-shadow 0.2s; }
+.form-group input:focus { outline: none; border-color: #3949ab; box-shadow: 0 0 0 4px rgba(57, 73, 171, 0.15); }
+
+/* NOVO: Estilos para o interruptor (toggle switch) */
+.toggle-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 1.5rem;
+}
+.toggle-label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #6c757d;
+    font-weight: 600;
+    cursor: pointer;
+}
+.toggle-checkbox { display: none; }
+.toggle-switch {
+    position: relative;
+    width: 50px;
+    height: 26px;
+    background: #b0bec5;
+    border-radius: 13px;
+    transition: background-color 0.2s;
+}
+.toggle-switch::before {
+    content: '';
+    position: absolute;
+    top: 3px;
+    left: 4px;
+    width: 20px;
+    height: 20px;
+    background: white;
+    border-radius: 50%;
+    transition: transform 0.2s;
+}
+.toggle-checkbox:checked + .toggle-switch { background: #3949ab; }
+.toggle-checkbox:checked + .toggle-switch::before { transform: translateX(23px); }
+
+#btn-imprimir { background: linear-gradient(135deg, #1a237e 0%, #3949ab 100%); color: #ffffff; border: none; padding: 15px 30px; border-radius: 8px; font-size: 1.1rem; font-weight: 600; cursor: pointer; width: 100%; transition: transform 0.2s, box-shadow 0.2s; }
+#btn-imprimir:hover { transform: translateY(-3px); box-shadow: 0 5px 20px rgba(26, 35, 126, 0.3); }
+#area-impressao-oculta { display: none; }
+
+/* --- ESTILOS DE IMPRESSÃO --- */
+@media print {
+    .no-print { display: none !important; }
+    @page { size: 100mm 25mm !important; margin: 0 !important; }
+    body { margin: 0 !important; padding: 0 !important; }
+    #area-impressao-oculta { display: block !important; }
+    .etiqueta-print { width: 100mm !important; height: 25mm !important; box-sizing: border-box !important; font-family: 'Bahnschrift', 'Segoe UI', Arial, sans-serif !important; overflow: hidden !important; display: flex !important; }
+
+    /* --- ESTILOS PARA ETIQUETA SIMPLES (S) --- */
+    .etiqueta-print.tipo-simples {
+        flex-direction: column !important;
+        justify-content: flex-start !important;
+        padding: 1mm 1mm 2mm 5mm !important;
+        gap: 1mm !important;
+    }
+    .tipo-simples .etiqueta-header { display: flex !important; justify-content: space-between !important; align-items: flex-start !important; width: 100% !important; }
+    .tipo-simples .etiqueta-codigo { font-size: 26pt !important; font-weight: 700 !important; line-height: 1 !important; color: #000 !important; white-space: nowrap !important; overflow: hidden !important; text-overflow: ellipsis !important; }
+    .tipo-simples .etiqueta-barcode { height: 6mm !important; width: auto !important; }
+    .tipo-simples .etiqueta-descricao { font-size: 12.5pt !important; font-weight: 400 !important; line-height: 1.2 !important; color: #000 !important; overflow: hidden !important; text-overflow: ellipsis !important; display: -webkit-box !important; -webkit-line-clamp: 2 !important; -webkit-box-orient: vertical !important; }
+
+    /* --- NOVO: ESTILOS PARA ETIQUETA DUPLA (D) --- */
+    .etiqueta-print.tipo-dupla {
+        flex-direction: row !important;
+        justify-content: space-between !important;
+        padding: 0 !important;
+    }
+    .tipo-dupla .lado-etiqueta {
+        width: 50mm !important;
+        height: 25mm !important;
+        box-sizing: border-box !important;
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: space-between !important;
+        align-items: center !important;
+        padding: 1.5mm 3mm !important;
+        overflow: hidden !important;
+        text-align: center !important;
+    }
+    .tipo-dupla .etiqueta-codigo { font-size: 16pt !important; font-weight: 700 !important; line-height: 1 !important; }
+    .tipo-dupla .etiqueta-descricao { font-size: 10pt !important; line-height: 1.2 !important; -webkit-line-clamp: 2 !important; width: 100% !important; display: -webkit-box !important; -webkit-box-orient: vertical !important; overflow: hidden !important; text-overflow: ellipsis !important; }
+    .tipo-dupla .etiqueta-barcode-container { width: 100% !important; height: 6mm !important; display: flex !important; justify-content: center !important; align-items: flex-end !important; }
+    .tipo-dupla .etiqueta-barcode { height: 100% !important; width: auto !important; }
+}

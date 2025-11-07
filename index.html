@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Impressor de Etiquetas com Modo Duplo</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.5/dist/JsBarcode.all.min.js"></script>
+</head>
+<body>
+
+    <div class="container no-print">
+        <h1>Impressor de Etiquetas</h1>
+        <p>Preencha os campos e escolha o modo de impressão.</p>
+        
+        <div class="form-group">
+            <label for="input-codigo">Código do Produto</label>
+            <input type="text" id="input-codigo" placeholder="Ex: 123456">
+        </div>
+        
+        <div class="form-group">
+            <label for="input-descricao">Descrição do Produto</label>
+            <input type="text" id="input-descricao" placeholder="Ex: PARAFUSO SEXTAVADO 1/4">
+        </div>
+
+        <!-- NOVO: Interruptor para o Modo Duplo -->
+        <div class="toggle-container">
+            <label for="toggle-dupla" class="toggle-label">
+                <span>Modo Simples</span>
+                <input type="checkbox" id="toggle-dupla" class="toggle-checkbox">
+                <span class="toggle-switch"></span>
+                <span>Modo Duplo</span>
+            </label>
+        </div>
+        
+        <button id="btn-imprimir">Imprimir Etiqueta</button>
+    </div>
+
+    <!-- A área de impressão agora está vazia e será preenchida pelo JavaScript -->
+    <div id="area-impressao-oculta"></div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
